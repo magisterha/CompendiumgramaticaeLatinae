@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gramática Latina Interactiva</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        b { color: #3b82f6; font-weight: 600; }
+        .dark b { color: #60a5fa; }
+        .lang-btn.active { background-color: #3b82f6; color: white; }
+        .dark .lang-btn.active { background-color: #60a5fa; color: #111827; }
+        .nav-link.active { background-color: #e5e7eb; color: #111827; }
+        .dark .nav-link.active { background-color: #374151; color: white; }
+        .page-content { display: none; }
+        .page-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Menú de selección de idioma -->
+        <div class="flex justify-end mb-4 space-x-2">
+            <button onclick="changeLanguage('es')" class="lang-btn px-3 py-1 text-sm font-medium rounded-md bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">Español</button>
+            <button onclick="changeLanguage('en')" class="lang-btn px-3 py-1 text-sm font-medium rounded-md bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">English</button>
+            <button onclick="changeLanguage('zh-TW')" class="lang-btn px-3 py-1 text-sm font-medium rounded-md bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors">繁體中文</button>
+        </div>
+
+        <!-- Encabezado Principal -->
+        <header class="text-center mb-10">
+            <h1 data-translate="main_title" class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">Gramática Latina</h1>
+            <p data-translate="subtitle" class="mt-2 text-lg text-gray-600 dark:text-gray-400">Una guía interactiva de referencia.</p>
+        </header>
+
+        <!-- Menú de Navegación de Contenido -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-10">
+            <button onclick="changePage('nouns')" class="nav-link px-4 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" data-translate="nav_nouns">Sustantivos</button>
+            <button onclick="changePage('adjectives')" class="nav-link px-4 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" data-translate="nav_adjectives">Adjetivos</button>
+            <button onclick="changePage('pronouns')" class="nav-link px-4 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" data-translate="nav_pronouns">Pronombres</button>
+            <button onclick="changePage('verbs')" class="nav-link px-4 py-2 text-sm font-semibold rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" data-translate="nav_verbs">Verbos</button>
+        </nav>
+
+        <main>
+            <!-- ================================================= -->
+            <!-- ============== PÁGINA DE SUSTANTIVOS ============== -->
+            <!-- ================================================= -->
+            <div id="nouns" class="page-content">
+                <h2 class="text-3xl font-bold text-center mb-8" data-translate="nouns_title">Declinación de Sustantivos</h2>
+                <div class="space-y-10">
+                    
+                    <!-- 1ª Declinación -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3" data-translate="noun_decl1_title">1ª Declinación (puella, -ae)</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th data-translate="singular_section" class="px-6 py-3 font-semibold uppercase text-center">Singular</th><th data-translate="plural_section" class="px-6 py-3 font-semibold uppercase text-center">Plural</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">puell<b>a</b></td><td class="text-center">puell<b>ae</b></td></tr>
+                                    <tr><td data-translate="vocative" class="px-6 py-4 font-medium">Voc.</td><td class="text-center">puell<b>a</b></td><td class="text-center">puell<b>ae</b></td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">puell<b>am</b></td><td class="text-center">puell<b>as</b></td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">puell<b>ae</b></td><td class="text-center">puell<b>arum</b></td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">puell<b>ae</b></td><td class="text-center">puell<b>is</b></td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">puell<b>a</b></td><td class="text-center">puell<b>is</b></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 2ª Declinación -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3" data-translate="noun_decl2_title">2ª Declinación (dominus, -i / bellum, -i)</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th class="px-6 py-3 font-semibold uppercase text-center">Masc. Sing.</th><th class="px-6 py-3 font-semibold uppercase text-center">Masc. Pl.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut. Sing.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut. Pl.</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">domin<b>us</b></td><td class="text-center">domin<b>i</b></td><td class="text-center">bell<b>um</b></td><td class="text-center">bell<b>a</b></td></tr>
+                                    <tr><td data-translate="vocative" class="px-6 py-4 font-medium">Voc.</td><td class="text-center">domin<b>e</b></td><td class="text-center">domin<b>i</b></td><td class="text-center">bell<b>um</b></td><td class="text-center">bell<b>a</b></td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">domin<b>um</b></td><td class="text-center">domin<b>os</b></td><td class="text-center">bell<b>um</b></td><td class="text-center">bell<b>a</b></td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">domin<b>i</b></td><td class="text-center">domin<b>orum</b></td><td class="text-center">bell<b>i</b></td><td class="text-center">bell<b>orum</b></td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">domin<b>o</b></td><td class="text-center">domin<b>is</b></td><td class="text-center">bell<b>o</b></td><td class="text-center">bell<b>is</b></td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">domin<b>o</b></td><td class="text-center">domin<b>is</b></td><td class="text-center">bell<b>o</b></td><td class="text-center">bell<b>is</b></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 3ª Declinación -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3" data-translate="noun_decl3_title">3ª Declinación (consul, -is / corpus, -oris)</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th class="px-6 py-3 font-semibold uppercase text-center">M/F Sing.</th><th class="px-6 py-3 font-semibold uppercase text-center">M/F Pl.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut. Sing.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut. Pl.</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">consul</td><td class="text-center">consul<b>es</b></td><td class="text-center">corpus</td><td class="text-center">corpor<b>a</b></td></tr>
+                                    <tr><td data-translate="vocative" class="px-6 py-4 font-medium">Voc.</td><td class="text-center">consul</td><td class="text-center">consul<b>es</b></td><td class="text-center">corpus</td><td class="text-center">corpor<b>a</b></td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">consul<b>em</b></td><td class="text-center">consul<b>es</b></td><td class="text-center">corpus</td><td class="text-center">corpor<b>a</b></td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">consul<b>is</b></td><td class="text-center">consul<b>um</b></td><td class="text-center">corpor<b>is</b></td><td class="text-center">corpor<b>um</b></td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">consul<b>i</b></td><td class="text-center">consul<b>ibus</b></td><td class="text-center">corpor<b>i</b></td><td class="text-center">corpor<b>ibus</b></td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">consul<b>e</b></td><td class="text-center">consul<b>ibus</b></td><td class="text-center">corpor<b>e</b></td><td class="text-center">corpor<b>ibus</b></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 4ª Declinación -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3" data-translate="noun_decl4_title">4ª Declinación (exercitus, -us / cornu, -us)</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th class="px-6 py-3 font-semibold uppercase text-center">Masc. Sing.</th><th class="px-6 py-3 font-semibold uppercase text-center">Masc. Pl.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut. Sing.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut. Pl.</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">exercit<b>us</b></td><td class="text-center">exercit<b>us</b></td><td class="text-center">corn<b>u</b></td><td class="text-center">corn<b>ua</b></td></tr>
+                                    <tr><td data-translate="vocative" class="px-6 py-4 font-medium">Voc.</td><td class="text-center">exercit<b>us</b></td><td class="text-center">exercit<b>us</b></td><td class="text-center">corn<b>u</b></td><td class="text-center">corn<b>ua</b></td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">exercit<b>um</b></td><td class="text-center">exercit<b>us</b></td><td class="text-center">corn<b>u</b></td><td class="text-center">corn<b>ua</b></td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">exercit<b>us</b></td><td class="text-center">exercit<b>uum</b></td><td class="text-center">corn<b>us</b></td><td class="text-center">corn<b>uum</b></td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">exercit<b>ui</b></td><td class="text-center">exercit<b>ibus</b></td><td class="text-center">corn<b>u</b></td><td class="text-center">corn<b>ibus</b></td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">exercit<b>u</b></td><td class="text-center">exercit<b>ibus</b></td><td class="text-center">corn<b>u</b></td><td class="text-center">corn<b>ibus</b></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 5ª Declinación -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3" data-translate="noun_decl5_title">5ª Declinación (res, rei)</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th data-translate="singular_section" class="px-6 py-3 font-semibold uppercase text-center">Singular</th><th data-translate="plural_section" class="px-6 py-3 font-semibold uppercase text-center">Plural</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">r<b>es</b></td><td class="text-center">r<b>es</b></td></tr>
+                                    <tr><td data-translate="vocative" class="px-6 py-4 font-medium">Voc.</td><td class="text-center">r<b>es</b></td><td class="text-center">r<b>es</b></td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">r<b>em</b></td><td class="text-center">r<b>es</b></td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">r<b>ei</b></td><td class="text-center">r<b>erum</b></td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">r<b>ei</b></td><td class="text-center">r<b>ebus</b></td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">r<b>e</b></td><td class="text-center">r<b>ebus</b></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- ============== PÁGINA DE ADJETIVOS ============== -->
+            <!-- ================================================= -->
+            <div id="adjectives" class="page-content">
+                <h2 class="text-3xl font-bold text-center mb-8" data-translate="adjectives_title">Declinación de Adjetivos</h2>
+                <div class="space-y-10">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4" data-translate="adj_type1_title">1ª y 2ª Declinación (bonus, -a, -um)</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th class="px-6 py-3 font-semibold uppercase text-center">Masc.</th><th class="px-6 py-3 font-semibold uppercase text-center">Fem.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut.</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="singular_section" colspan="4" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">SINGULAR</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">bon<b>us</b></td><td class="text-center">bon<b>a</b></td><td class="text-center">bon<b>um</b></td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">bon<b>um</b></td><td class="text-center">bon<b>am</b></td><td class="text-center">bon<b>um</b></td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">bon<b>i</b></td><td class="text-center">bon<b>ae</b></td><td class="text-center">bon<b>i</b></td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">bon<b>o</b></td><td class="text-center">bon<b>ae</b></td><td class="text-center">bon<b>o</b></td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">bon<b>o</b></td><td class="text-center">bon<b>a</b></td><td class="text-center">bon<b>o</b></td></tr>
+                                    <tr><td data-translate="plural_section" colspan="4" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">PLURAL</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">bon<b>i</b></td><td class="text-center">bon<b>ae</b></td><td class="text-center">bon<b>a</b></td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">bon<b>os</b></td><td class="text-center">bon<b>as</b></td><td class="text-center">bon<b>a</b></td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">bon<b>orum</b></td><td class="text-center">bon<b>arum</b></td><td class="text-center">bon<b>orum</b></td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">bon<b>is</b></td><td class="text-center">bon<b>is</b></td><td class="text-center">bon<b>is</b></td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">bon<b>is</b></td><td class="text-center">bon<b>is</b></td><td class="text-center">bon<b>is</b></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4" data-translate="adj_type2_title">3ª Declinación (fortis, -e)</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                             <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th class="px-6 py-3 font-semibold uppercase text-center">Masc. / Fem.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neutro</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="singular_section" colspan="3" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">SINGULAR</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">fort<b>is</b></td><td class="text-center">fort<b>e</b></td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">fort<b>em</b></td><td class="text-center">fort<b>e</b></td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">fort<b>is</b></td><td class="text-center">fort<b>is</b></td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">fort<b>i</b></td><td class="text-center">fort<b>i</b></td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">fort<b>i</b></td><td class="text-center">fort<b>i</b></td></tr>
+                                    <tr><td data-translate="plural_section" colspan="3" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">PLURAL</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">fort<b>es</b></td><td class="text-center">fort<b>ia</b></td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">fort<b>es</b></td><td class="text-center">fort<b>ia</b></td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">fort<b>ium</b></td><td class="text-center">fort<b>ium</b></td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">fort<b>ibus</b></td><td class="text-center">fort<b>ibus</b></td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">fort<b>ibus</b></td><td class="text-center">fort<b>ibus</b></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- ============== PÁGINA DE PRONOMBRES ============= -->
+            <!-- ================================================= -->
+            <div id="pronouns" class="page-content">
+                <h2 class="text-3xl font-bold text-center mb-8" data-translate="pronouns_title">Declinación de Pronombres</h2>
+                <div class="space-y-10">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4" data-translate="pronoun_hic_title">Hic, Haec, Hoc</h3>
+                         <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th class="px-6 py-3 font-semibold uppercase text-center">Masc.</th><th class="px-6 py-3 font-semibold uppercase text-center">Fem.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut.</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="singular_section" colspan="4" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">SINGULAR</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">hic</td><td class="text-center">haec</td><td class="text-center">hoc</td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">hunc</td><td class="text-center">hanc</td><td class="text-center">hoc</td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">huius</td><td class="text-center">huius</td><td class="text-center">huius</td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">huic</td><td class="text-center">huic</td><td class="text-center">huic</td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">hoc</td><td class="text-center">hac</td><td class="text-center">hoc</td></tr>
+                                    <tr><td data-translate="plural_section" colspan="4" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">PLURAL</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">hi</td><td class="text-center">hae</td><td class="text-center">haec</td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">hos</td><td class="text-center">has</td><td class="text-center">haec</td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">horum</td><td class="text-center">harum</td><td class="text-center">horum</td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">his</td><td class="text-center">his</td><td class="text-center">his</td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">his</td><td class="text-center">his</td><td class="text-center">his</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4" data-translate="pronoun_is_title">Is, Ea, Id</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th class="px-6 py-3 font-semibold uppercase text-center">Masc.</th><th class="px-6 py-3 font-semibold uppercase text-center">Fem.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut.</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="singular_section" colspan="4" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">SINGULAR</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">is</td><td class="text-center">ea</td><td class="text-center">id</td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">eum</td><td class="text-center">eam</td><td class="text-center">id</td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">eius</td><td class="text-center">eius</td><td class="text-center">eius</td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">ei</td><td class="text-center">ei</td><td class="text-center">ei</td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">eo</td><td class="text-center">ea</td><td class="text-center">eo</td></tr>
+                                    <tr><td data-translate="plural_section" colspan="4" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">PLURAL</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">ei / ii</td><td class="text-center">eae</td><td class="text-center">ea</td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">eos</td><td class="text-center">eas</td><td class="text-center">ea</td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">eorum</td><td class="text-center">earum</td><td class="text-center">eorum</td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">eis / iis</td><td class="text-center">eis / iis</td><td class="text-center">eis / iis</td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">eis / iis</td><td class="text-center">eis / iis</td><td class="text-center">eis / iis</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4" data-translate="pronoun_ille_title">Ille, Illa, Illud</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th data-translate="case_header" class="px-6 py-3 font-semibold uppercase">Caso</th><th class="px-6 py-3 font-semibold uppercase text-center">Masc.</th><th class="px-6 py-3 font-semibold uppercase text-center">Fem.</th><th class="px-6 py-3 font-semibold uppercase text-center">Neut.</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td data-translate="singular_section" colspan="4" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">SINGULAR</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">ille</td><td class="text-center">illa</td><td class="text-center">illud</td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">illum</td><td class="text-center">illam</td><td class="text-center">illud</td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">illius</td><td class="text-center">illius</td><td class="text-center">illius</td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">illi</td><td class="text-center">illi</td><td class="text-center">illi</td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">illo</td><td class="text-center">illa</td><td class="text-center">illo</td></tr>
+                                    <tr><td data-translate="plural_section" colspan="4" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold">PLURAL</td></tr>
+                                    <tr><td data-translate="nominative" class="px-6 py-4 font-medium">Nom.</td><td class="text-center">illi</td><td class="text-center">illae</td><td class="text-center">illa</td></tr>
+                                    <tr><td data-translate="accusative" class="px-6 py-4 font-medium">Acus.</td><td class="text-center">illos</td><td class="text-center">illas</td><td class="text-center">illa</td></tr>
+                                    <tr><td data-translate="genitive" class="px-6 py-4 font-medium">Gen.</td><td class="text-center">illorum</td><td class="text-center">illarum</td><td class="text-center">illorum</td></tr>
+                                    <tr><td data-translate="dative" class="px-6 py-4 font-medium">Dat.</td><td class="text-center">illis</td><td class="text-center">illis</td><td class="text-center">illis</td></tr>
+                                    <tr><td data-translate="ablative" class="px-6 py-4 font-medium">Abl.</td><td class="text-center">illis</td><td class="text-center">illis</td><td class="text-center">illis</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================= -->
+            <!-- ================ PÁGINA DE VERBOS =============== -->
+            <!-- ================================================= -->
+            <div id="verbs" class="page-content">
+                <h2 class="text-3xl font-bold text-center mb-8" data-translate="verbs_title">Conjugación de Verbos</h2>
+                <div class="space-y-12">
+                    <!-- Verbo SUM -->
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4" data-translate="verb_sum_title">Verbo Sum, Esse, Fui, Futurum</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg mb-6">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th class="px-6 py-3 font-semibold uppercase" data-translate="tense_mood">Modo/Tiempo</th><th class="px-6 py-3 font-semibold uppercase text-center">Formas</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td colspan="2" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold" data-translate="indicative_mood">MODO INDICATIVO</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="present">Presente</td><td class="text-center">sum, es, est, sumus, estis, sunt</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="imperfect">Imperfecto</td><td class="text-center">eram, eras, erat, eramus, eratis, erant</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="future">Futuro</td><td class="text-center">ero, eris, erit, erimus, eritis, erunt</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="perfect">Perfecto</td><td class="text-center">fui, fuisti, fuit, fuimus, fuistis, fuerunt</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="pluperfect">Pluscuamperfecto</td><td class="text-center">fueram, fueras, fuerat, fueramus, fueratis, fuerant</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="future_perfect">Futuro Perfecto</td><td class="text-center">fuero, fueris, fuerit, fuerimus, fueritis, fuerint</td></tr>
+                                    <tr><td colspan="2" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold" data-translate="subjunctive_mood">MODO SUBJUNTIVO</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="present">Presente</td><td class="text-center">sim, sis, sit, simus, sitis, sint</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="imperfect">Imperfecto</td><td class="text-center">essem, esses, esset, essemus, essetis, essent</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="perfect">Perfecto</td><td class="text-center">fuerim, fueris, fuerit, fuerimus, fueritis, fuerint</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="pluperfect">Pluscuamperfecto</td><td class="text-center">fuissem, fuisses, fuisset, fuissemus, fuissetis, fuissent</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h4 class="text-lg font-semibold mb-3" data-translate="nominal_forms">Formas Nominales</h4>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th class="px-6 py-3 font-semibold uppercase" data-translate="form">Forma</th><th class="px-6 py-3 font-semibold uppercase text-center">Latín</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="inf_present">Infinitivo Presente</td><td class="text-center">esse</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="inf_perfect">Infinitivo Perfecto</td><td class="text-center">fuisse</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="inf_future">Infinitivo Futuro</td><td class="text-center">futurum esse / fore</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="part_future">Participio Futuro</td><td class="text-center">futurus, -a, -um</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Verbo FERO -->
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4" data-translate="verb_fero_title">Verbo Fero, Ferre, Tuli, Latum</h3>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg mb-6">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th class="px-6 py-3 font-semibold uppercase" data-translate="tense_mood">Modo/Tiempo</th><th class="px-6 py-3 font-semibold uppercase text-center" data-translate="active_voice">Voz Activa</th><th class="px-6 py-3 font-semibold uppercase text-center" data-translate="passive_voice">Voz Pasiva</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td colspan="3" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold" data-translate="indicative_mood">MODO INDICATIVO</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="present">Presente</td><td class="text-center">fero, fers, fert...</td><td class="text-center">feror, ferris, fertur...</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="imperfect">Imperfecto</td><td class="text-center">ferebam...</td><td class="text-center">ferebar...</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="future">Futuro</td><td class="text-center">feram, feres...</td><td class="text-center">ferar, fereris...</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="perfect">Perfecto</td><td class="text-center">tuli, tulisti...</td><td class="text-center">latus sum, es...</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="pluperfect">Pluscuamperfecto</td><td class="text-center">tuleram...</td><td class="text-center">latus eram, eras...</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="future_perfect">Futuro Perfecto</td><td class="text-center">tulero...</td><td class="text-center">latus ero, eris...</td></tr>
+                                    <tr><td colspan="3" class="px-6 py-2 bg-gray-100 dark:bg-gray-700/50 font-bold" data-translate="subjunctive_mood">MODO SUBJUNTIVO</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="present">Presente</td><td class="text-center">feram, feras...</td><td class="text-center">ferar, feraris...</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="imperfect">Imperfecto</td><td class="text-center">ferrem, ferres...</td><td class="text-center">ferrer, ferreris...</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="perfect">Perfecto</td><td class="text-center">tulerim...</td><td class="text-center">latus sim, sis...</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="pluperfect">Pluscuamperfecto</td><td class="text-center">tulissem...</td><td class="text-center">latus essem, esses...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                         <h4 class="text-lg font-semibold mb-3" data-translate="nominal_forms">Formas Nominales</h4>
+                        <div class="overflow-x-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-gray-100 dark:bg-gray-700"><tr><th class="px-6 py-3 font-semibold uppercase" data-translate="form">Forma</th><th class="px-6 py-3 font-semibold uppercase text-center" data-translate="active_voice">Activa</th><th class="px-6 py-3 font-semibold uppercase text-center" data-translate="passive_voice">Pasiva</th></tr></thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="inf_present">Inf. Presente</td><td class="text-center">ferre</td><td class="text-center">ferri</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="inf_perfect">Inf. Perfecto</td><td class="text-center">tulisse</td><td class="text-center">latum esse</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="inf_future">Inf. Futuro</td><td class="text-center">laturum esse</td><td class="text-center">latum iri</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="part_present">Part. Presente</td><td class="text-center">ferens, -entis</td><td class="text-center">-</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="part_perfect">Part. Perfecto</td><td class="text-center">-</td><td class="text-center">latus, -a, -um</td></tr>
+                                    <tr><td class="px-6 py-4 font-medium" data-translate="part_future">Part. Futuro</td><td class="text-center">laturus, -a, -um</td><td class="text-center">ferendus, -a, -um</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-sm italic mt-8" data-translate="verbs_note">Nota: Las conjugaciones regulares (1ª, 2ª, 3ª, 4ª) se omiten por brevedad pero siguen patrones estándar.</p>
+            </div>
+        </main>
+
+        <footer class="text-center mt-12">
+            <p data-translate="footer_text" class="text-sm text-gray-500 dark:text-gray-400">Página generada para su visualización y publicación en GitHub Pages.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const translations = {
+            'es': {
+                'main_title': 'Gramática Latina', 'subtitle': 'Una guía interactiva de referencia.',
+                'nav_nouns': 'Sustantivos', 'nav_adjectives': 'Adjetivos', 'nav_pronouns': 'Pronombres', 'nav_verbs': 'Verbos',
+                'nouns_title': 'Declinación de Sustantivos', 'adjectives_title': 'Declinación de Adjetivos', 'pronouns_title': 'Declinación de Pronombres', 'verbs_title': 'Conjugación de Verbos',
+                'case_header': 'Caso', 'example_header': 'Ejemplo', 'singular_section': 'Singular', 'plural_section': 'Plural',
+                'nominative': 'Nominativo', 'vocative': 'Vocativo', 'accusative': 'Acusativo', 'genitive': 'Genitivo', 'dative': 'Dativo', 'ablative': 'Ablativo',
+                'noun_decl1_title': '1ª Declinación (puella, -ae)', 'noun_decl2_title': '2ª Declinación (dominus, -i / bellum, -i)', 'noun_decl3_title': '3ª Declinación (consul, -is / corpus, -oris)', 'noun_decl4_title': '4ª Declinación (exercitus, -us / cornu, -us)', 'noun_decl5_title': '5ª Declinación (res, rei)',
+                'adj_type1_title': '1ª y 2ª Declinación (bonus, -a, -um)', 'adj_type2_title': '3ª Declinación (fortis, -e)',
+                'pronoun_hic_title': 'Hic, Haec, Hoc', 'pronoun_is_title': 'Is, Ea, Id', 'pronoun_ille_title': 'Ille, Illa, Illud',
+                'verb_sum_title': 'Verbo Sum, Esse, Fui, Futurum', 'verb_fero_title': 'Verbo Fero, Ferre, Tuli, Latum',
+                'tense_mood': 'Modo/Tiempo', 'active_voice': 'Voz Activa', 'passive_voice': 'Voz Pasiva', 'indicative_mood': 'Modo Indicativo', 'subjunctive_mood': 'Modo Subjuntivo',
+                'present': 'Presente', 'imperfect': 'Imperfecto', 'future': 'Futuro', 'perfect': 'Perfecto', 'pluperfect': 'Pluscuamperfecto', 'future_perfect': 'Futuro Perfecto',
+                'nominal_forms': 'Formas Nominales', 'form': 'Forma',
+                'inf_present': 'Infinitivo Presente', 'inf_perfect': 'Infinitivo Perfecto', 'inf_future': 'Infinitivo Futuro',
+                'part_present': 'Participio Presente', 'part_perfect': 'Participio Perfecto', 'part_future': 'Participio Futuro',
+                'verbs_note': 'Nota: Las conjugaciones regulares (1ª, 2ª, 3ª, 4ª) se omiten por brevedad pero siguen patrones estándar.',
+                'footer_text': 'Página generada para su visualización y publicación en GitHub Pages.'
+            },
+            'en': {
+                'main_title': 'Latin Grammar', 'subtitle': 'An interactive reference guide.',
+                'nav_nouns': 'Nouns', 'nav_adjectives': 'Adjectives', 'nav_pronouns': 'Pronouns', 'nav_verbs': 'Verbs',
+                'nouns_title': 'Noun Declension', 'adjectives_title': 'Adjective Declension', 'pronouns_title': 'Pronoun Declension', 'verbs_title': 'Verb Conjugation',
+                'case_header': 'Case', 'example_header': 'Example', 'singular_section': 'Singular', 'plural_section': 'Plural',
+                'nominative': 'Nominative', 'vocative': 'Vocative', 'accusative': 'Accusative', 'genitive': 'Genitive', 'dative': 'Dative', 'ablative': 'Ablative',
+                'noun_decl1_title': '1st Declension (puella, -ae)', 'noun_decl2_title': '2nd Declension (dominus, -i / bellum, -i)', 'noun_decl3_title': '3rd Declension (consul, -is / corpus, -oris)', 'noun_decl4_title': '4th Declension (exercitus, -us / cornu, -us)', 'noun_decl5_title': '5th Declension (res, rei)',
+                'adj_type1_title': '1st & 2nd Declension (bonus, -a, -um)', 'adj_type2_title': '3rd Declension (fortis, -e)',
+                'pronoun_hic_title': 'Hic, Haec, Hoc', 'pronoun_is_title': 'Is, Ea, Id', 'pronoun_ille_title': 'Ille, Illa, Illud',
+                'verb_sum_title': 'Verb Sum, Esse, Fui, Futurum', 'verb_fero_title': 'Verb Fero, Ferre, Tuli, Latum',
+                'tense_mood': 'Mood/Tense', 'active_voice': 'Active Voice', 'passive_voice': 'Passive Voice', 'indicative_mood': 'Indicative Mood', 'subjunctive_mood': 'Subjunctive Mood',
+                'present': 'Present', 'imperfect': 'Imperfect', 'future': 'Future', 'perfect': 'Perfect', 'pluperfect': 'Pluperfect', 'future_perfect': 'Future Perfect',
+                'nominal_forms': 'Nominal Forms', 'form': 'Form',
+                'inf_present': 'Present Infinitive', 'inf_perfect': 'Perfect Infinitive', 'inf_future': 'Future Infinitive',
+                'part_present': 'Present Participle', 'part_perfect': 'Perfect Participle', 'part_future': 'Future Participle',
+                'verbs_note': 'Note: Regular conjugations (1st, 2nd, 3rd, 4th) are omitted for brevity but follow standard patterns.',
+                'footer_text': 'Page generated for viewing and publishing on GitHub Pages.'
+            },
+            'zh-TW': {
+                'main_title': '拉丁語法', 'subtitle': '互動式參考指南。',
+                'nav_nouns': '名詞', 'nav_adjectives': '形容詞', 'nav_pronouns': '代名詞', 'nav_verbs': '動詞',
+                'nouns_title': '名詞變格', 'adjectives_title': '形容詞變格', 'pronouns_title': '代名詞變格', 'verbs_title': '動詞變位',
+                'case_header': '格', 'example_header': '範例', 'singular_section': '單數', 'plural_section': '複數',
+                'nominative': '主格', 'vocative': '呼格', 'accusative': '賓格', 'genitive': '屬格', 'dative': '與格', 'ablative': '奪格',
+                'noun_decl1_title': '第一變格法 (puella, -ae)', 'noun_decl2_title': '第二變格法 (dominus, -i / bellum, -i)', 'noun_decl3_title': '第三變格法 (consul, -is / corpus, -oris)', 'noun_decl4_title': '第四變格法 (exercitus, -us / cornu, -us)', 'noun_decl5_title': '第五變格法 (res, rei)',
+                'adj_type1_title': '第一二變格法 (bonus, -a, -um)', 'adj_type2_title': '第三變格法 (fortis, -e)',
+                'pronoun_hic_title': 'Hic, Haec, Hoc', 'pronoun_is_title': 'Is, Ea, Id', 'pronoun_ille_title': 'Ille, Illa, Illud',
+                'verb_sum_title': '動詞 Sum, Esse, Fui, Futurum', 'verb_fero_title': '動詞 Fero, Ferre, Tuli, Latum',
+                'tense_mood': '語氣/時態', 'active_voice': '主動語態', 'passive_voice': '被動語態', 'indicative_mood': '直陳語氣', 'subjunctive_mood': '虛擬語氣',
+                'present': '現在時', 'imperfect': '未完成時', 'future': '將來時', 'perfect': '完成時', 'pluperfect': '過去完成時', 'future_perfect': '將來完成時',
+                'nominal_forms': '非限定形式', 'form': '形式',
+                'inf_present': '現在不定式', 'inf_perfect': '完成不定式', 'inf_future': '將來不定式',
+                'part_present': '現在分詞', 'part_perfect': '完成分詞', 'part_future': '將來分詞',
+                'verbs_note': '註：為求簡潔，省略了規則動詞變位（第一、二、三、四變位法），但它們遵循標準模式。',
+                'footer_text': '此頁面生成用於在 GitHub Pages 上查看和發布。'
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.lang-btn[onclick="changeLanguage('${lang}')"]`).classList.add('active');
+        }
+
+        function changePage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelector(`.nav-link[onclick="changePage('${pageId}')"]`).classList.add('active');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            changePage('nouns');
+            changeLanguage('es');
+        });
+    </script>
+
+</body>
+</html>
